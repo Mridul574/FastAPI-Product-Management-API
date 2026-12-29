@@ -1,0 +1,6 @@
+{% extends 'base.html' %}
+{% block title %}Delete product{% endblock %}
+{% block content %}
+<div class="page-heading"><div><div class="eyebrow">CATALOG MANAGEMENT / REMOVE ITEM</div><h1>Delete product</h1><p class="lead">Review this item before removing it from your catalog.</p></div><a class="button button-secondary" href="/dashboard/products">← Back to products</a></div>
+<section class="panel delete-panel"><span class="delete-icon">⌫</span><div class="delete-copy"><h2>Delete “{{ product.name }}”?</h2><p>This product will be permanently removed from your catalog. This action cannot be undone.</p></div><div class="delete-summary"><div><span>PRODUCT ID</span><strong>PRD-{{ '%04d'|format(product.id) }}</strong></div><div><span>PRICE</span><strong>${{ '%.2f'|format(product.price) }}</strong></div><div><span>QUANTITY</span><strong>{{ product.quantity }} units</strong></div><div><span>BRAND</span><strong>{{ product.brand or '—' }}</strong></div></div><form class="delete-actions" method="post" action="/dashboard/products/{{ product.id }}/delete"><a class="button button-secondary" href="/dashboard/products">Keep product</a><button class="button button-danger" type="submit">Delete product</button></form></section>
+{% endblock %}
